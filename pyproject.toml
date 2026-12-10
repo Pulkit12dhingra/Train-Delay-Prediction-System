@@ -1,0 +1,21 @@
+[project]
+name = "train-delay-prediction-system"
+version = "0.1.0"
+description = "Train delay prediction API and model pipeline"
+requires-python = ">=3.9"
+dependencies = [
+  "flask",
+  "pandas",
+  "numpy",
+  "scikit-learn",
+  "xgboost",
+  "matplotlib",
+  "seaborn",
+  "joblib",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false

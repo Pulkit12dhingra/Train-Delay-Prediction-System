@@ -1,12 +1,15 @@
+from pathlib import Path
+
 from flask import Flask, request, jsonify
 import joblib
 import pandas as pd
-import os
 
-# Load the best trained model dynamically
-MODEL_DIR = "model"
-MODEL_FILE = [f for f in os.listdir(MODEL_DIR) if f.startswith("best_model_")][0]  # Get the best saved model
-MODEL_PATH = os.path.join(MODEL_DIR, MODEL_FILE)
+from src.model_loader import find_model_path
+
+# Load a non-empty model artifact from the model directory or repository root.
+PROJECT_ROOT = Path(__file__).resolve().parent
+MODEL_DIR = PROJECT_ROOT / "model"
+MODEL_PATH = find_model_path(MODEL_DIR, PROJECT_ROOT)
 model = joblib.load(MODEL_PATH)
 
 # Get expected features from the trained model
